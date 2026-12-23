@@ -6,9 +6,17 @@ A teacher enters a marking scheme once and can then review a batch of PDF and Wo
 
 ## Video demo
 
-[Watch the captioned demo (1 min 41 sec)](https://ai-grader-group3-demo.sublimeteal257.chatgpt.site/)
+[**Watch the captioned recording (1 min 41 sec)**](https://ai-grader-group3-demo.sublimeteal257.chatgpt.site/)
 
-The teacher sets up a five-mark question on responsible citizenship, uploads two PDF submissions, reviews the scores and selects the PDF report.
+The recording follows a five-mark question on responsible citizenship from rubric setup to the PDF report. The dashboard grades two PDF submissions and displays an average of **3.08 out of 5** and a highest score of **3.65 out of 5**.
+
+| Time | What happens |
+| --- | --- |
+| 0:00 | Create a rubric and enter the question, assignment title and course. |
+| 0:46 | Set the maximum to five marks and add a reference answer. |
+| 1:08 | Review the saved rubric and upload two PDFs with duplicate filtering enabled. |
+| 1:26 | Grade both submissions and review the results. |
+| 1:35 | Select **Download PDF Report**. A CSV mark sheet is also available. |
 
 ## Quick start
 
