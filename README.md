@@ -4,6 +4,12 @@ Programming for AI · BSAI Semester 3 · Group 3
 
 A teacher enters a marking scheme once and can then review a batch of PDF and Word submissions. The dashboard extracts each answer, proposes a score and identifies reference terms that might be missing. The instructor decides what credit to award.
 
+## Video demo
+
+[Watch the captioned demo (1 min 41 sec)](https://ai-grader-group3-demo.sublimeteal257.chatgpt.site/)
+
+The teacher sets up a five-mark question on responsible citizenship, uploads two PDF submissions, reviews the scores and selects the PDF report.
+
 ## Quick start
 
 Use Python 3.12 from the project root. On Windows you can double-click `Start_Dashboard.bat`. For a manual setup in PowerShell, run the following commands.
@@ -16,7 +22,7 @@ python -m venv .venv
 
 On Linux or macOS, create the environment with `python3 -m venv .venv`, then use `.venv/bin/python` in place of the Windows interpreter path.
 
-## Reproduce the demo
+## Run the synthetic example
 
 With the virtual environment active, run these commands.
 
@@ -25,7 +31,7 @@ python demo.py
 python -m unittest discover -s tests -v
 ```
 
-The demo generates two synthetic PDFs and one DOCX. It reads the files back, checks the names and responses, grades each answer and writes `demo_output/grades.pdf` and `demo_output/marks.csv`. It does not change the dashboard database.
+The example script generates two synthetic PDFs and one DOCX. It reads the files back, checks the names and responses, grades each answer and writes `demo_output/grades.pdf` and `demo_output/marks.csv`. It does not change the dashboard database.
 
 **Question** — Explain how a queue works.
 
@@ -45,8 +51,8 @@ These results used Python 3.12, NumPy 2.3.5 and scikit-learn 1.8.0. Package vers
 - **Scoring.** The NLP module combines concept coverage, sentence alignment, whole-answer TF-IDF cosine similarity, phrase coverage and character overlap. It applies a completeness factor. A gradient boosting regressor uses the same six features.
 - **Training data.** The main regressor trains on 610 synthetic feature vectors with formula-based targets. The included 14-row `data/training_data.csv` is an example for a separate Ridge training method. The dashboard does not train on students' marks.
 - **Final mark.** For ordinary matches the system combines 65% NLP and 35% model marks, then rounds to two decimals. Empty answers score zero. A cleaned exact match earns full credit.
-- **Limits.** Similarity can miss a change in meaning. In the demo, reversing the claim about insertion still earns 9.84/10. Check negation, copied prompts and unfamiliar wording manually. Code is compared as text and is never executed by the grader.
+- **Limits.** Similarity can miss a change in meaning. In the synthetic example, reversing the claim about insertion still earns 9.84/10. Check negation, copied prompts and unfamiliar wording manually. Code is compared as text and is never executed by the grader.
 
 ## Project structure and privacy
 
-`app/` contains the Streamlit dashboard and launcher. `modules/` contains extraction, scoring, feedback, database and reporting logic. `tests/` contains ten automated checks. The demo uses fictional identities. Local databases, model caches, uploaded documents and reports are excluded from version control. Run the dashboard locally and keep the data directory private. The model cache is regenerated on a clean first run.
+`app/` contains the Streamlit dashboard and launcher. `modules/` contains extraction, scoring, feedback, database and reporting logic. `tests/` contains ten automated checks. The example script uses fictional identities. Local databases, model caches, uploaded documents and reports are excluded from version control. Run the dashboard locally and keep the data directory private. The model cache is regenerated on a clean first run.
