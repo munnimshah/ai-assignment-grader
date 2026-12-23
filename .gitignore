@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+*.db*
+*.pkl
+data/uploads/
+data/reports/
+sample_submissions/
+demo_output/
+.streamlit/secrets.toml
